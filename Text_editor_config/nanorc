@@ -56,9 +56,12 @@ set mouse                           # Bật chuột: click đặt con trỏ, dou
 bind ^S savefile main               # Ctrl+S  Lưu
 bind ^Z undo main                   # Ctrl+Z  Hoàn tác
 bind ^Y redo main                   # Ctrl+Y  Làm lại
-bind ^X cut main                    # Ctrl+X  Cắt
-bind ^C copy main                   # Ctrl+C  Sao chép
-bind ^V paste all                   # Ctrl+V  Dán
+# bind ^X cut main                    # Ctrl+X  Cắt
+# bind ^C copy main                   # Ctrl+C  Sao chép
+# bind ^V paste all                   # Ctrl+V  Dán
+bind ^X "{cut}{mark}{paste}{execute}{flipnewbuffer}|xclip -sel clip >/dev/null 2>&1{enter}" main
+bind ^C "{execute}{flipnewbuffer}|xclip -sel clip >/dev/null 2>&1{enter}{undo}" main
+bind ^V "{execute}{flipnewbuffer}xclip -o -sel clip 2>/dev/null{enter}" main
 bind ^Q exit all                    # Ctrl+Q  Thoát
 bind ^F whereis all                 # Ctrl+F  Tìm kiếm
 bind ^G findnext all                # Ctrl+G  Tìm tiếp
