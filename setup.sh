@@ -42,6 +42,7 @@ cp -r "$DIR/nvim/." ~/.config/nvim/
 cp -r "$DIR/bash/." ~/.config/bash/
 
 mkdir -p ~/.backup
+sudo apt install xclip  # for nano config
 sudo cp "$DIR/Text_editor_config/nanorc" /etc/nanorc
 sudo cp "$DIR/Text_editor_config/vimrc.local" /etc/vim/vimrc.local
 echo "--------------------------------------------"
